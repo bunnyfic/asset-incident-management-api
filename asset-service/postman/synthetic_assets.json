@@ -1,0 +1,542 @@
+[
+  {
+    "asset_id": "AST1001",
+    "employee_id": "EMP1001",
+    "device_type": "Laptop",
+    "manufacturer_model": "Lenovo ThinkPad T14 Gen 4",
+    "serial_number": "SYN-LEN-T14-1001",
+    "location": "HQ - Floor 2",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1002",
+    "employee_id": "EMP1001",
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp U2723QE",
+    "serial_number": "SYN-DELL-U27-1002",
+    "location": "HQ - Floor 2",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1003",
+    "employee_id": "EMP1002",
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk 800 G9",
+    "serial_number": "SYN-HP-ED8-1003",
+    "location": "HQ - Floor 3",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1004",
+    "employee_id": null,
+    "device_type": "Printer",
+    "manufacturer_model": "HP LaserJet Pro M404dn",
+    "serial_number": "SYN-HP-LJ-1004",
+    "location": "HQ - Print Room",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1005",
+    "employee_id": "EMP1003",
+    "device_type": "Laptop",
+    "manufacturer_model": "Dell Latitude 7440",
+    "serial_number": "SYN-DELL-L74-1005",
+    "location": "Remote - East",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1006",
+    "employee_id": null,
+    "device_type": "Printer",
+    "manufacturer_model": "Canon imageRUNNER C3530i",
+    "serial_number": "SYN-CAN-IR35-1006",
+    "location": "HQ - Floor 1",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1007",
+    "employee_id": "EMP1004",
+    "device_type": "Laptop",
+    "manufacturer_model": "Apple MacBook Pro 14-inch",
+    "serial_number": "SYN-APL-MBP-1007",
+    "location": "Remote - West",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1008",
+    "employee_id": null,
+    "device_type": "Monitor",
+    "manufacturer_model": "ASUS ProArt PA278QV",
+    "serial_number": "SYN-ASUS-PA2-1008",
+    "location": "HQ - Equipment Store",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1009",
+    "employee_id": null,
+    "device_type": "Desktop",
+    "manufacturer_model": "Lenovo ThinkCentre M90q",
+    "serial_number": "SYN-LEN-M90-1009",
+    "location": "HQ - Equipment Store",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1010",
+    "employee_id": "EMP1005",
+    "device_type": "Laptop",
+    "manufacturer_model": "HP ProBook 450 G10",
+    "serial_number": "SYN-HP-PB4-1010",
+    "location": "HQ - Floor 4",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1011",
+    "employee_id": null,
+    "device_type": "Network Switch",
+    "manufacturer_model": "Cisco Catalyst 9200L",
+    "serial_number": "SYN-CIS-C92-1011",
+    "location": "HQ - Server Room",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1012",
+    "employee_id": null,
+    "device_type": "Server",
+    "manufacturer_model": "Dell PowerEdge R650",
+    "serial_number": "SYN-DELL-PE6-1012",
+    "location": "HQ - Server Room",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1013",
+    "employee_id": "EMP1013",
+    "device_type": "Laptop",
+    "manufacturer_model": "Dell Latitude Series 1013",
+    "serial_number": "SYN-ASSET-1013",
+    "location": "HQ - Floor 1",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1014",
+    "employee_id": null,
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1014",
+    "serial_number": "SYN-ASSET-1014",
+    "location": "HQ - Floor 2",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1015",
+    "employee_id": null,
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1015",
+    "serial_number": "SYN-ASSET-1015",
+    "location": "HQ - Floor 3",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1016",
+    "employee_id": "EMP1016",
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1016",
+    "serial_number": "SYN-ASSET-1016",
+    "location": "HQ - Floor 4",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1017",
+    "employee_id": null,
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1017",
+    "serial_number": "SYN-ASSET-1017",
+    "location": "HQ - Server Room",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1018",
+    "employee_id": "EMP1018",
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1018",
+    "serial_number": "SYN-ASSET-1018",
+    "location": "HQ - Print Room",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1019",
+    "employee_id": null,
+    "device_type": "Laptop",
+    "manufacturer_model": "HP ProBook Series 1019",
+    "serial_number": "SYN-ASSET-1019",
+    "location": "HQ - Equipment Store",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1020",
+    "employee_id": "EMP1020",
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1020",
+    "serial_number": "SYN-ASSET-1020",
+    "location": "Remote - East",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1021",
+    "employee_id": "EMP1021",
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1021",
+    "serial_number": "SYN-ASSET-1021",
+    "location": "Remote - West",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1022",
+    "employee_id": null,
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1022",
+    "serial_number": "SYN-ASSET-1022",
+    "location": "Remote - Central",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1023",
+    "employee_id": "EMP1023",
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1023",
+    "serial_number": "SYN-ASSET-1023",
+    "location": "HQ - Floor 1",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1024",
+    "employee_id": null,
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1024",
+    "serial_number": "SYN-ASSET-1024",
+    "location": "HQ - Floor 2",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1025",
+    "employee_id": null,
+    "device_type": "Laptop",
+    "manufacturer_model": "Dell Latitude Series 1025",
+    "serial_number": "SYN-ASSET-1025",
+    "location": "HQ - Floor 3",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1026",
+    "employee_id": "EMP1001",
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1026",
+    "serial_number": "SYN-ASSET-1026",
+    "location": "HQ - Floor 4",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1027",
+    "employee_id": null,
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1027",
+    "serial_number": "SYN-ASSET-1027",
+    "location": "HQ - Server Room",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1028",
+    "employee_id": "EMP1003",
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1028",
+    "serial_number": "SYN-ASSET-1028",
+    "location": "HQ - Print Room",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1029",
+    "employee_id": null,
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1029",
+    "serial_number": "SYN-ASSET-1029",
+    "location": "HQ - Equipment Store",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1030",
+    "employee_id": "EMP1005",
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1030",
+    "serial_number": "SYN-ASSET-1030",
+    "location": "Remote - East",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1031",
+    "employee_id": "EMP1006",
+    "device_type": "Laptop",
+    "manufacturer_model": "HP ProBook Series 1031",
+    "serial_number": "SYN-ASSET-1031",
+    "location": "Remote - West",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1032",
+    "employee_id": null,
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1032",
+    "serial_number": "SYN-ASSET-1032",
+    "location": "Remote - Central",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1033",
+    "employee_id": "EMP1008",
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1033",
+    "serial_number": "SYN-ASSET-1033",
+    "location": "HQ - Floor 1",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1034",
+    "employee_id": null,
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1034",
+    "serial_number": "SYN-ASSET-1034",
+    "location": "HQ - Floor 2",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1035",
+    "employee_id": null,
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1035",
+    "serial_number": "SYN-ASSET-1035",
+    "location": "HQ - Floor 3",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1036",
+    "employee_id": "EMP1011",
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1036",
+    "serial_number": "SYN-ASSET-1036",
+    "location": "HQ - Floor 4",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1037",
+    "employee_id": null,
+    "device_type": "Laptop",
+    "manufacturer_model": "Dell Latitude Series 1037",
+    "serial_number": "SYN-ASSET-1037",
+    "location": "HQ - Server Room",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1038",
+    "employee_id": "EMP1013",
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1038",
+    "serial_number": "SYN-ASSET-1038",
+    "location": "HQ - Print Room",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1039",
+    "employee_id": null,
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1039",
+    "serial_number": "SYN-ASSET-1039",
+    "location": "HQ - Equipment Store",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1040",
+    "employee_id": "EMP1015",
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1040",
+    "serial_number": "SYN-ASSET-1040",
+    "location": "Remote - East",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1041",
+    "employee_id": "EMP1016",
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1041",
+    "serial_number": "SYN-ASSET-1041",
+    "location": "Remote - West",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1042",
+    "employee_id": null,
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1042",
+    "serial_number": "SYN-ASSET-1042",
+    "location": "Remote - Central",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1043",
+    "employee_id": "EMP1018",
+    "device_type": "Laptop",
+    "manufacturer_model": "HP ProBook Series 1043",
+    "serial_number": "SYN-ASSET-1043",
+    "location": "HQ - Floor 1",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1044",
+    "employee_id": null,
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1044",
+    "serial_number": "SYN-ASSET-1044",
+    "location": "HQ - Floor 2",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1045",
+    "employee_id": null,
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1045",
+    "serial_number": "SYN-ASSET-1045",
+    "location": "HQ - Floor 3",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1046",
+    "employee_id": "EMP1021",
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1046",
+    "serial_number": "SYN-ASSET-1046",
+    "location": "HQ - Floor 4",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1047",
+    "employee_id": null,
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1047",
+    "serial_number": "SYN-ASSET-1047",
+    "location": "HQ - Server Room",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1048",
+    "employee_id": "EMP1023",
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1048",
+    "serial_number": "SYN-ASSET-1048",
+    "location": "HQ - Print Room",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1049",
+    "employee_id": null,
+    "device_type": "Laptop",
+    "manufacturer_model": "Dell Latitude Series 1049",
+    "serial_number": "SYN-ASSET-1049",
+    "location": "HQ - Equipment Store",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1050",
+    "employee_id": "EMP1025",
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1050",
+    "serial_number": "SYN-ASSET-1050",
+    "location": "Remote - East",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1051",
+    "employee_id": "EMP1001",
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1051",
+    "serial_number": "SYN-ASSET-1051",
+    "location": "Remote - West",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1052",
+    "employee_id": null,
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1052",
+    "serial_number": "SYN-ASSET-1052",
+    "location": "Remote - Central",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1053",
+    "employee_id": "EMP1003",
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1053",
+    "serial_number": "SYN-ASSET-1053",
+    "location": "HQ - Floor 1",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1054",
+    "employee_id": null,
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1054",
+    "serial_number": "SYN-ASSET-1054",
+    "location": "HQ - Floor 2",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1055",
+    "employee_id": null,
+    "device_type": "Laptop",
+    "manufacturer_model": "HP ProBook Series 1055",
+    "serial_number": "SYN-ASSET-1055",
+    "location": "HQ - Floor 3",
+    "status": "Under Maintenance"
+  },
+  {
+    "asset_id": "AST1056",
+    "employee_id": "EMP1006",
+    "device_type": "Desktop",
+    "manufacturer_model": "HP EliteDesk Series 1056",
+    "serial_number": "SYN-ASSET-1056",
+    "location": "HQ - Floor 4",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1057",
+    "employee_id": null,
+    "device_type": "Printer",
+    "manufacturer_model": "Brother MFC Series 1057",
+    "serial_number": "SYN-ASSET-1057",
+    "location": "HQ - Server Room",
+    "status": "Retired"
+  },
+  {
+    "asset_id": "AST1058",
+    "employee_id": "EMP1008",
+    "device_type": "Monitor",
+    "manufacturer_model": "Dell UltraSharp Series 1058",
+    "serial_number": "SYN-ASSET-1058",
+    "location": "HQ - Print Room",
+    "status": "Assigned"
+  },
+  {
+    "asset_id": "AST1059",
+    "employee_id": null,
+    "device_type": "Server",
+    "manufacturer_model": "HPE ProLiant Series 1059",
+    "serial_number": "SYN-ASSET-1059",
+    "location": "HQ - Equipment Store",
+    "status": "Available"
+  },
+  {
+    "asset_id": "AST1060",
+    "employee_id": "EMP1010",
+    "device_type": "Network Switch",
+    "manufacturer_model": "Juniper EX Series 1060",
+    "serial_number": "SYN-ASSET-1060",
+    "location": "Remote - East",
+    "status": "Under Maintenance"
+  }
+]

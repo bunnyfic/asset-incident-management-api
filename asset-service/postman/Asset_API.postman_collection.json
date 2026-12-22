@@ -1,0 +1,683 @@
+{
+  "info": {
+    "_postman_id": "d98f96d4-36ab-4e31-b50d-37f09c246b9e",
+    "name": "Asset Management API",
+    "description": "Scenario requests for the Asset Management API. Set the apiKey collection variable before sending requests. Run in order to exercise the create, duplicate, read, filter, and update scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8001"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Verify synthetic asset AST1001",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets/AST1001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('synthetic asset fields are correct', function () { var body = pm.response.json(); pm.expect(body.asset_id).to.eql('AST1001'); pm.expect(body.employee_id).to.eql('EMP1001'); pm.expect(body.device_type).to.eql('Laptop'); pm.expect(body.status).to.eql('Assigned'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify synthetic assets for EMP1001",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets/employee/EMP1001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('employee includes the two documented synthetic assets', function () { var ids = pm.response.json().map(function (asset) { return asset.asset_id; }); pm.expect(ids).to.include.members(['AST1001', 'AST1002']); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify all 60 synthetic assets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets?limit=500"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('all 60 synthetic asset IDs are present', function () { var ids = pm.response.json().map(function (asset) { return asset.asset_id; }); for (var number = 1001; number <= 1060; number += 1) { pm.expect(ids).to.include('AST' + number); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify synthetic maintenance assets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets?status=Under%20Maintenance"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('maintenance assets are present', function () { var assets = pm.response.json(); var ids = assets.map(function (asset) { pm.expect(asset.status).to.eql('Under Maintenance'); return asset.asset_id; }); pm.expect(ids).to.include.members(['AST1005', 'AST1006', 'AST1012']); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('health is ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create assigned asset",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"AST901\",\"employee_id\":\"EMP901\",\"device_type\":\"Laptop\",\"manufacturer_model\":\"Dell Latitude 5420\",\"serial_number\":\"DL-901\",\"location\":\"Floor 2\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('asset is assigned', function () { var body = pm.response.json(); pm.expect(body.asset_id).to.eql('AST901'); pm.expect(body.status).to.eql('Assigned'); pm.expect(body.employee_id).to.eql('EMP901'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create available asset (automatic status)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"AST902\",\"device_type\":\"Printer\",\"manufacturer_model\":\"HP LaserJet\",\"serial_number\":\"HP-902\",\"location\":\"Floor 3\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('status defaults to Available', function () { var body = pm.response.json(); pm.expect(body.asset_id).to.eql('AST902'); pm.expect(body.status).to.eql('Available'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicate asset ID (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"AST901\",\"employee_id\":\"EMP901\",\"device_type\":\"Laptop\",\"manufacturer_model\":\"Dell Latitude\",\"serial_number\":\"DL-DUP-ID\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('duplicate detail is returned', function () { pm.expect(pm.response.json().detail).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicate serial number (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"AST903\",\"device_type\":\"Laptop\",\"manufacturer_model\":\"Dell Latitude\",\"serial_number\":\"DL-901\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('duplicate detail is returned', function () { pm.expect(pm.response.json().detail).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get asset",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets/AST901"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('asset ID is returned', function () { pm.expect(pm.response.json().asset_id).to.eql('AST901'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get unknown asset (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets/AST999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('not found detail is returned', function () { pm.expect(pm.response.json().detail).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List assets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('response is an asset list', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter assets by status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets?status=Assigned"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('all results are assigned', function () { pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(function (asset) { pm.expect(asset.status).to.eql('Assigned'); }); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter assets by device type (case-insensitive)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets?device_type=lApToP"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('results match device type', function () { pm.response.json().forEach(function (asset) { pm.expect(asset.device_type.toLowerCase()).to.eql('laptop'); }); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter assets by location (case-insensitive)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets?location=fLoOr%202"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('results match location', function () { pm.response.json().forEach(function (asset) { pm.expect(asset.location.toLowerCase()).to.eql('floor 2'); }); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List assets with pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets?skip=1&limit=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('pagination returns one item', function () { pm.expect(pm.response.json()).to.have.length(1); pm.expect(pm.response.json()[0].asset_id).to.eql('AST902'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get assets by employee",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets/employee/EMP901"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('employee assets are returned', function () { pm.expect(pm.response.json()[0].employee_id).to.eql('EMP901'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get employee with no assets (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/assets/employee/EMP999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('not found detail is returned', function () { pm.expect(pm.response.json().detail).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create with invalid status (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"AST910\",\"device_type\":\"Laptop\",\"manufacturer_model\":\"Model\",\"serial_number\":\"DL-910\",\"status\":\"Broken\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('validation detail is returned', function () { pm.expect(pm.response.json().detail).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create with invalid asset ID (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"BAD910\",\"device_type\":\"Laptop\",\"manufacturer_model\":\"Model\",\"serial_number\":\"DL-911\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('validation detail is returned', function () { pm.expect(pm.response.json().detail).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create with invalid employee ID (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"AST912\",\"employee_id\":\"BAD101\",\"device_type\":\"Laptop\",\"manufacturer_model\":\"Model\",\"serial_number\":\"DL-912\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('validation detail is returned', function () { pm.expect(pm.response.json().detail).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create retired asset with employee (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"asset_id\":\"AST913\",\"employee_id\":\"EMP913\",\"device_type\":\"Laptop\",\"manufacturer_model\":\"Model\",\"serial_number\":\"DL-913\",\"status\":\"Retired\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('business rule detail is returned', function () { pm.expect(pm.response.json().detail).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patch status to Under Maintenance",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Under Maintenance\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets/AST901"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('status changed and employee retained', function () { var body = pm.response.json(); pm.expect(body.status).to.eql('Under Maintenance'); pm.expect(body.employee_id).to.eql('EMP901'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patch status to Retired (auto-unassign)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Retired\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets/AST901"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('retired asset is unassigned', function () { var body = pm.response.json(); pm.expect(body.status).to.eql('Retired'); pm.expect(body.employee_id).to.eql(null); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT partial update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"location\":\"Floor 4\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets/AST902"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('location changed and serial retained', function () { var body = pm.response.json(); pm.expect(body.location).to.eql('Floor 4'); pm.expect(body.serial_number).to.eql('HP-902'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Change serial to existing serial (409)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"serial_number\":\"DL-901\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets/AST902"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('duplicate detail is returned', function () { pm.expect(pm.response.json().detail).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patch required field to null (422)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"device_type\":null}"
+        },
+        "url": "{{baseUrl}}/api/v1/assets/AST902"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('required field detail is returned', function () { pm.expect(pm.response.json().detail).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/incidents/{{incidentId}}/with-asset"
+method: GET
+order: 7000

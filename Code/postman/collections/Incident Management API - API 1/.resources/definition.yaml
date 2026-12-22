@@ -1,0 +1,5 @@
+$kind: collection
+description: Postman collection for the IT Incident Management API only.
+variables:
+  baseUrl: http://localhost:8000
+  incidentId: ""

@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: e7104cf5-4e5f-45d2-8b4c-4d62d541395b
+
+cloudResources:
+  collections:
+    ../postman/collections/Incident Management API - API 1: b8ec42bc-3a9f-4f0e-aed1-1e08efdd5e10
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

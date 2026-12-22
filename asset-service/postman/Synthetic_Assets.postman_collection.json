@@ -1,0 +1,96 @@
+{
+  "info": {
+    "_postman_id": "b7d7285e-876a-4cc7-844f-20f327ad4518",
+    "name": "Synthetic Asset Data Seeder",
+    "description": "Postman Collection Runner data-driven seeder. Set the apiKey collection variable, then select synthetic_assets.json as the data file (60 iterations). Tests successful creates or already-registered duplicates.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8001"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "employeeIdJson",
+      "value": "null"
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Create synthetic asset from runner data",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('employeeIdJson', JSON.stringify(pm.iterationData.get('employee_id')));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('asset is created or duplicate is reported', function () { pm.expect([201, 409]).to.include(pm.response.code); });",
+              "if (pm.response.code === 201) {",
+              "  pm.test('created response matches the synthetic record', function () {",
+              "    var actual = pm.response.json();",
+              "    ['asset_id', 'employee_id', 'device_type', 'manufacturer_model', 'serial_number', 'location', 'status'].forEach(function (field) {",
+              "      pm.expect(actual[field], field).to.eql(pm.iterationData.get(field));",
+              "    });",
+              "  });",
+              "} else {",
+              "  pm.test('duplicate response has a clear detail', function () { pm.expect(pm.response.json().detail).to.be.a('string'); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"asset_id\": \"{{asset_id}}\",\n  \"employee_id\": {{employeeIdJson}},\n  \"device_type\": \"{{device_type}}\",\n  \"manufacturer_model\": \"{{manufacturer_model}}\",\n  \"serial_number\": \"{{serial_number}}\",\n  \"location\": \"{{location}}\",\n  \"status\": \"{{status}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/assets"
+      }
+    }
+  ]
+}

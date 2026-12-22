@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/incidents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "employee_name": "Rahul",
+      "employee_id": "EMP1001",
+      "employee_email": "rahul@gmail.com",
+      "description": "Laptop is not connecting to Wi-Fi",
+      "priority": "High",
+      "asset_id": "AST1001"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 201) {
+        const body = pm.response.json();
+        pm.collectionVariables.set('incidentId', body.incident_id);
+      }
+    language: text/javascript
+order: 2000
