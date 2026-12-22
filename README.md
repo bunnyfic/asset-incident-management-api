@@ -52,7 +52,7 @@ Browser
 ### Asset Configuration & Health Dashboard
 
 <p align="center">
-  <img src="docs/assets/asset-dashboard.png" alt="Asset configuration and health dashboard" width="100%">
+  <img src="docs/assets/asset-dashboard.png" alt="Asset configuration and health dashboard" width="800">
 </p>
 
 The Asset Console provides a complete Configuration Item register, lifecycle status distribution, fleet health score, open incident side panel, asset editing, search, filtering, and API communication details.
@@ -60,7 +60,7 @@ The Asset Console provides a complete Configuration Item register, lifecycle sta
 ### Incident Management Workbench
 
 <p align="center">
-  <img src="docs/assets/incident-workbench.png" alt="Incident management workbench" width="100%">
+  <img src="docs/assets/incident-workbench.png" alt="Incident management workbench" width="800">
 </p>
 
 The Incident Workbench provides status and priority summaries, incident creation, linked asset lookups, plain-language API responses, and raw response inspection.
@@ -68,7 +68,7 @@ The Incident Workbench provides status and priority summaries, incident creation
 ### Incident Console
 
 <p align="center">
-  <img src="docs/assets/incident-records.png" alt="Incident records console" width="100%">
+  <img src="docs/assets/incident-records.png" alt="Incident records console" width="800">
 </p>
 
 The Incident Console supports employee and asset search, status and priority filters, incident details, asset lookup actions, and lifecycle status updates.
