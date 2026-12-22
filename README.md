@@ -2,6 +2,19 @@
 
 A focused ITSM demonstration built with FastAPI, SQLite, and lightweight HTML dashboards. It combines an asset configuration management service with an incident management service and models BMC Helix-style operations workflows.
 
+## Technology stack
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman">
+</p>
+
 ## Solution overview
 
 | Service | Port | Responsibility |
@@ -33,6 +46,32 @@ Browser
 - API communications view with request, response, status, and timing details
 - Open incident sidebar that links directly to the related asset
 - Shared API-key authentication for protected service routes
+
+## Screenshots
+
+### Asset Configuration & Health Dashboard
+
+<p align="center">
+  <img src="docs/assets/asset-dashboard.png" alt="Asset configuration and health dashboard" width="100%">
+</p>
+
+The Asset Console provides a complete Configuration Item register, lifecycle status distribution, fleet health score, open incident side panel, asset editing, search, filtering, and API communication details.
+
+### Incident Management Workbench
+
+<p align="center">
+  <img src="docs/assets/incident-workbench.png" alt="Incident management workbench" width="100%">
+</p>
+
+The Incident Workbench provides status and priority summaries, incident creation, linked asset lookups, plain-language API responses, and raw response inspection.
+
+### Incident Console
+
+<p align="center">
+  <img src="docs/assets/incident-records.png" alt="Incident records console" width="100%">
+</p>
+
+The Incident Console supports employee and asset search, status and priority filters, incident details, asset lookup actions, and lifecycle status updates.
 
 ## Project structure
 
